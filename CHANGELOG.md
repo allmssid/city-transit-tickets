@@ -22,6 +22,18 @@ Jak coś uruchomić albo jak działa – to opisuje `README.md`, nie ten plik.
 
 ## Dodane
 
+- **Moje bilety – panel klienta** (`public/my-tickets.html`, `public/js/my-tickets.js`), adres
+  `http://localhost:3000/my-tickets.html` (wymaga zalogowania):
+  - **Aktywne** – karta każdego aktywnego biletu z **licznikiem pozostałego czasu na żywo** (mm:ss, hh:mm:ss
+    albo „6 dni hh:mm:ss”), paskiem postępu i datą ważności; ostatnie 5 minut na pomarańczowo; po wygaśnięciu
+    lista odświeża się sama (serwer zmienia status na `expired`). Licznik koryguje różnicę zegara komputera
+    względem serwera (nagłówek `Date` odpowiedzi),
+  - **Do aktywacji** – kupione bilety z przyciskiem „Aktywuj” i oknem potwierdzenia (czas ważności i godzina końca),
+  - **Historia** – zakładki Wszystkie / Kupione / Aktywne / Wygasłe (`GET /api/tickets/me?status=`),
+  - link „Panel admina” w pasku tylko dla roli `admin`. `(feature/my-tickets)`
+- **`public/js/common.js`** – wspólny kod paneli: `api()` (token, obsługa `401`), `requireLoggedInUser()`,
+  `el()`, formatowanie cen, dat i czasu, komunikaty. Ładowany przed skryptem strony. `(feature/my-tickets)`
+
 - **Panel administratora – frontend** (`public/admin.html`, `public/css/admin.css`, `public/js/admin.js`),
   adres `http://localhost:3000/admin.html`. Wejście tylko dla roli `admin` (sprawdzane przez `GET /api/auth/me`;
   inni widzą komunikat). Zakładki: **Podsumowanie** (kafelki + sprzedaż wg rodzaju biletu), **Cennik**
@@ -99,6 +111,9 @@ Jak coś uruchomić albo jak działa – to opisuje `README.md`, nie ten plik.
   tylko przez pull request.
 
 ## Zmienione
+
+- **UWAGA:** `public/css/admin.css` → **`public/css/panel.css`** (wspólne style panelu admina i „Moje bilety”);
+  `admin.js` korzysta teraz z `js/common.js`, a kontener strony ma id `app` zamiast `adminApp`. `(feature/my-tickets)`
 
 - Panel admina: `GET /api/admin/tickets` i `GET /api/admin/stats` wywołują `markExpired()`, więc liczniki statusów
   są aktualne; `createdAt` / `updatedAt` rodzajów biletów też w ISO z `Z`; `parseId` importowany z `src/utils/parseId.js`. `(feature/activation)`

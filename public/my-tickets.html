@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilety MPK — Moje bilety</title>
+  <link rel="stylesheet" href="css/panel.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/my-tickets.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Bilety MPK</div>
+    <nav class="topbar-actions">
+      <span id="userEmail" class="muted"></span>
+      <a href="index.html" class="btn btn-ghost">Strona główna</a>
+      <a href="admin.html" id="adminLink" class="btn btn-ghost hidden">Panel admina</a>
+      <button type="button" id="logoutBtn" class="btn btn-ghost">Wyloguj</button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <!-- Komunikat dla niezalogowanych -->
+    <div id="accessMessage" class="card access hidden"></div>
+
+    <div id="app" class="hidden">
+      <h1>Moje bilety</h1>
+      <div id="alertBox" class="alert" role="status"></div>
+
+      <!-- Bilety aktywne z licznikiem pozostałego czasu -->
+      <section class="block">
+        <h2>Aktywne</h2>
+        <div id="activeTickets" class="ticket-grid"></div>
+      </section>
+
+      <!-- Bilety kupione, jeszcze nieaktywowane: POST /api/tickets/:id/activate -->
+      <section class="block">
+        <h2>Do aktywacji</h2>
+        <div id="purchasedTickets" class="ticket-grid"></div>
+      </section>
+
+      <!-- Historia: GET /api/tickets/me?status=... -->
+      <section class="block">
+        <div class="section-head">
+          <h2>Historia</h2>
+          <div class="tabs tabs-sm" role="tablist">
+            <button type="button" class="tab-btn active" role="tab" data-status="">Wszystkie</button>
+            <button type="button" class="tab-btn" role="tab" data-status="purchased">Kupione</button>
+            <button type="button" class="tab-btn" role="tab" data-status="active">Aktywne</button>
+            <button type="button" class="tab-btn" role="tab" data-status="expired">Wygasłe</button>
+          </div>
+        </div>
+        <div class="card table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Data zakupu</th><th>Bilet</th><th class="num">Cena</th><th>Status</th><th>Aktywowany</th><th>Ważny do</th></tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Potwierdzenie aktywacji -->
+  <dialog id="activateDialog">
+    <form id="activateForm">
+      <h2 id="activateTitle">Aktywować bilet?</h2>
+      <p id="activateText" class="dialog-text"></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancelActivateBtn" class="btn btn-ghost">Anuluj</button>
+        <button type="submit" id="confirmActivateBtn" class="btn btn-primary">Aktywuj</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
